@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>खाना गुण — Nepal Food Safety & Restaurant Rating Authority</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #B5121B;
+    --crimson-dark: #8A0D14;
+    --gold: #C9973A;
+    --gold-light: #E8B85C;
+    --cream: #FAF6EF;
+    --ink: #1A1209;
+    --slate: #2C2416;
+    --muted: #7A6B54;
+    --green: #2D6A4F;
+    --green-light: #40916C;
+    --amber: #E76F51;
+    --border: rgba(201,151,58,0.25);
+    --card-bg: rgba(255,252,245,0.97);
+    --shadow: 0 8px 40px rgba(26,18,9,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ====== NAV ====== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,18,9,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,151,58,0.3);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 64px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo {
+    width: 38px; height: 38px;
+    background: var(--crimson);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900; color: #fff;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+  .nav-title { color: #fff; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; }
+  .nav-title span { color: var(--gold); }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 13px;
+    padding: 6px 14px; border-radius: 4px; transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(201,151,58,0.15); }
+  .nav-links .btn-nav {
+    background: var(--crimson); color: #fff; padding: 7px 18px;
+    border-radius: 5px; font-weight: 600;
+  }
+  .nav-links .btn-nav:hover { background: var(--crimson-dark); }
+
+  /* ====== HERO ====== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1A1209 0%, #2C1A0E 40%, #1A1209 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 64px;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 24px 24px;
+  }
+  .hero-mandala {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; opacity: 0.06;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    box-shadow: inset 0 0 0 40px transparent, inset 0 0 0 80px rgba(201,151,58,0.05),
+                0 0 0 40px rgba(201,151,58,0.02), 0 0 0 80px rgba(201,151,58,0.01);
+  }
+  .hero-content {
+    max-width: 680px; text-align: center; padding: 60px 40px;
+    position: relative; z-index: 2; animation: fadeUp 0.9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,151,58,0.15); border: 1px solid rgba(201,151,58,0.4);
+    color: var(--gold-light); border-radius: 100px; padding: 6px 16px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 62px); font-weight: 900;
+    color: #fff; line-height: 1.08; margin-bottom: 14px;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-devanagari {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 20px; color: rgba(201,151,58,0.7);
+    margin-bottom: 20px; display: block;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.65); font-size: 17px; line-height: 1.7;
+    margin-bottom: 40px; font-weight: 300;
+  }
+  .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--crimson); color: #fff; border: none; cursor: pointer;
+    padding: 14px 32px; border-radius: 6px; font-size: 15px; font-weight: 600;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(181,18,27,0.4);
+  }
+  .btn-primary:hover { background: var(--crimson-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; padding: 14px 32px; border-radius: 6px; font-size: 15px;
+    font-weight: 500; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; margin-top: 56px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 2px; }
+
+  /* ====== SECTION COMMON ====== */
+  section { padding: 90px 40px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--crimson); margin-bottom: 12px;
+  }
+  .section-tag::before { content: ''; width: 28px; height: 2px; background: var(--crimson); display: block; }
+  h2.section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800; line-height: 1.15; color: var(--ink); margin-bottom: 14px;
+  }
+  .section-sub { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 560px; }
+
+  /* ====== RATING SYSTEM ====== */
+  #rating { background: var(--cream); }
+  .rating-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 50px; }
+  .rating-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px; box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .rating-card:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(26,18,9,0.16); }
+  .rating-card-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 22px;
+  }
+  .rc-icon {
+    width: 50px; height: 50px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .rc-icon.uk { background: #003087; }
+  .rc-icon.us { background: #B22234; }
+  .rc-icon.np-green { background: var(--green); }
+  .rc-icon.np-amber { background: var(--gold); }
+  .rc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .rc-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .rc-desc { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+  .stars-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .star-chip {
+    display: flex; align-items: center; gap: 6px;
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--ink);
+    transition: all 0.2s; cursor: default;
+  }
+  .star-chip:hover { border-color: var(--gold); background: rgba(201,151,58,0.05); }
+  .star-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-5 { background: #00b300; }
+  .dot-4 { background: #7ecb00; }
+  .dot-3 { background: #f5a623; }
+  .dot-2 { background: #ff6b35; }
+  .dot-1 { background: #cc0000; }
+  .dot-0 { background: #888; }
+  .class-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .class-chip {
+    padding: 5px 14px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .cls-a { background: #1a6b3c; color: #fff; }
+  .cls-b { background: #2d7abf; color: #fff; }
+  .cls-c { background: #e8a020; color: #fff; }
+  .cls-d { background: #cc3300; color: #fff; }
+  .cls-x { background: #555; color: #fff; }
+
+  /* ====== INSPECTION CRITERIA ====== */
+  #criteria { background: #fff; }
+  .criteria-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin: 36px 0 32px; overflow-x: auto; }
+  .ctab {
+    padding: 12px 24px; font-size: 13px; font-weight: 600; color: var(--muted);
+    cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px;
+    white-space: nowrap; transition: all 0.2s;
+  }
+  .ctab.active { color: var(--crimson); border-color: var(--crimson); }
+  .ctab:hover { color: var(--ink); }
+  .criteria-content { display: none; }
+  .criteria-content.active { display: block; }
+  .criteria-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .crit-item {
+    background: var(--cream); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; transition: all 0.2s;
+  }
+  .crit-item:hover { border-color: var(--gold); }
+  .crit-num {
+    font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .crit-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .crit-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .crit-weight {
+    margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 11px;
+    color: var(--muted); font-weight: 600;
+  }
+  .weight-bar { flex: 1; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .weight-fill { height: 100%; border-radius: 4px; background: var(--crimson); }
+
+  /* ====== RESTAURANTS DEMO ====== */
+  #restaurants { background: var(--cream); }
+  .search-bar {
+    display: flex; gap: 10px; margin: 36px 0 28px; flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 12px 18px; border-radius: 8px;
+    border: 1px solid var(--border); font-family: 'DM Sans', sans-serif;
+    font-size: 14px; background: #fff; outline: none; color: var(--ink);
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .filter-select {
+    padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; background: #fff;
+    color: var(--ink); outline: none; cursor: pointer;
+  }
+  .restaurant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+  .rest-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: var(--shadow); transition: all 0.25s;
+    cursor: pointer;
+  }
+  .rest-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(26,18,9,0.18); }
+  .rest-img {
+    height: 170px; background: linear-gradient(135deg, #c9973a22, #b5121b22);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; position: relative; overflow: hidden;
+  }
+  .rest-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(26,18,9,0.3));
+  }
+  .rest-badge-img {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  }
+  .rest-body { padding: 20px; }
+  .rest-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .rest-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); }
+  .rest-class { padding: 3px 10px; border-radius: 5px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+  .rest-location { font-size: 12px; color: var(--muted); margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
+  .rest-stars { display: flex; gap: 3px; margin-bottom: 12px; }
+  .star { font-size: 15px; color: #ddd; }
+  .star.filled { color: var(--gold); }
+  .rest-score-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .score-pill {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px;
+    background: rgba(45,106,79,0.1); color: var(--green);
+  }
+  .score-pill.warn { background: rgba(231,111,81,0.12); color: var(--amber); }
+  .rest-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+  .rest-inspected { font-size: 11px; color: var(--muted); }
+  .btn-view { font-size: 12px; font-weight: 600; color: var(--crimson); background: none; border: none; cursor: pointer; padding: 0; }
+
+  /* ====== INSPECTION WORKFLOW ====== */
+  #workflow { background: #fff; }
+  .workflow-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 48px; position: relative; }
+  .workflow-steps::before {
+    content: ''; position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 2px; background: linear-gradient(to right, var(--crimson), var(--gold));
+    z-index: 0;
+  }
+  .wf-step { text-align: center; position: relative; z-index: 1; padding: 0 8px; }
+  .wf-icon {
+    width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    border: 3px solid #fff; box-shadow: 0 4px 16px rgba(26,18,9,0.15);
+  }
+  .wf-num { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .wf-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .wf-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* ====== DASHBOARD PREVIEW ====== */
+  #dashboard { background: var(--ink); }
+  #dashboard .section-title { color: #fff; }
+  #dashboard .section-sub { color: rgba(255,255,255,0.5); }
+  .dashboard-preview {
+    margin-top: 48px; background: rgba(255,252,245,0.04); border: 1px solid rgba(201,151,58,0.2);
+    border-radius: 18px; padding: 28px; overflow: hidden;
+  }
+  .db-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .db-title-row { display: flex; align-items: center; gap: 10px; }
+  .db-title { color: #fff; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+  .db-date { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .db-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .db-metric {
+    background: rgba(255,252,245,0.06); border: 1px solid rgba(201,151,58,0.15);
+    border-radius: 10px; padding: 18px;
+  }
+  .db-metric-val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); }
+  .db-metric-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .db-metric-delta { font-size: 12px; color: #40916c; margin-top: 6px; font-weight: 600; }
+  .db-charts { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  .db-chart-card { background: rgba(255,252,245,0.06); border: 1px solid rgba(201,151,58,0.15); border-radius: 10px; padding: 20px; }
+  .db-chart-title { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 100px; }
+  .bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; transition: height 0.3s; }
+  .bar-label { font-size: 9px; color: rgba(255,255,255,0.35); text-align: center; }
+  .donut-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .donut-row { display: flex; align-items: center; gap: 10px; }
+  .donut-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .donut-name { font-size: 12px; color: rgba(255,255,255,0.6); flex: 1; }
+  .donut-pct { font-size: 12px; font-weight: 700; color: #fff; }
+
+  /* ====== STAKEHOLDERS ====== */
+  #stakeholders { background: var(--cream); }
+  .stake-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
+  .stake-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px; text-align: center; box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .stake-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .stake-icon { font-size: 36px; margin-bottom: 16px; }
+  .stake-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .stake-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+  .stake-perks { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+  .stake-perks li { font-size: 12px; color: var(--muted); display: flex; gap: 6px; }
+  .stake-perks li::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+  /* ====== MODAL ====== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,18,9,0.85); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--cream); border-radius: 18px; max-width: 680px; width: 100%;
+    max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    animation: modalIn 0.3s ease both;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-header {
+    padding: 28px 28px 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-close {
+    background: rgba(26,18,9,0.07); border: none; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 18px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(181,18,27,0.1); }
+  .modal-body { padding: 20px 28px 28px; }
+  .modal-rest-name { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .modal-location { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .modal-score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+  .modal-score-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+  .modal-score-val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--crimson); }
+  .modal-score-label { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .criteria-bars { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+  .cbar-row { display: flex; align-items: center; gap: 10px; }
+  .cbar-label { width: 160px; font-size: 12px; color: var(--muted); flex-shrink: 0; }
+  .cbar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .cbar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+  .cbar-val { width: 36px; text-align: right; font-size: 12px; font-weight: 700; color: var(--ink); }
+
+  /* ====== FOOTER ====== */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 40px 40px; text-align: center;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); margin-bottom: 8px; }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.3); margin-bottom: 16px; }
+  .footer-note { font-size: 11px; color: rgba(255,255,255,0.2); }
+  .footer-links { display: flex; gap: 20px; justify-content: center; margin-top: 16px; }
+  .footer-links a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 12px; }
+
+  /* ====== ANIMATIONS ====== */
+  .animate-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 18px; }
+    .nav-links { gap: 4px; }
+    .nav-links a:not(.btn-nav) { display: none; }
+    section { padding: 60px 18px; }
+    .rating-grid, .criteria-grid, .stake-grid { grid-template-columns: 1fr; }
+    .db-metrics { grid-template-columns: repeat(2, 1fr); }
+    .db-charts { grid-template-columns: 1fr; }
+    .workflow-steps { grid-template-columns: 1fr 1fr; }
+    .workflow-steps::before { display: none; }
+    .modal-score-grid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">खा</div>
+    <div class="nav-title">Khana<span>Guna</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#rating">Rating System</a>
+    <a href="#restaurants">Restaurants</a>
+    <a href="#workflow">Process</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#" class="btn-nav" onclick="document.getElementById('enlistModal').classList.add('open')">Enlist Restaurant</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-mandala"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇳🇵 Nepal Food Safety Authority — Demo Portal</div>
+    <h1>Nepal's First <em>Certified</em> Restaurant Hygiene Rating System</h1>
+    <span class="hero-devanagari">खाना गुण — स्वास्थ्य र स्वच्छता मूल्यांकन</span>
+    <p>Combining the UK Food Hygiene Rating Scheme (5-Star) with the USA's A–D Classification model — adapted for Nepal's food culture, legal framework, and regulatory bodies.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="scrollTo('#restaurants')">Browse Rated Restaurants</button>
+      <button class="btn-outline" onclick="scrollTo('#workflow')">How It Works</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5★</div><div class="stat-label">UK-Style Hygiene Stars</div></div>
+      <div class="stat"><div class="stat-num">A–D</div><div class="stat-label">USA-Style Class Grades</div></div>
+      <div class="stat"><div class="stat-num">142+</div><div class="stat-label">Criteria Checked</div></div>
+      <div class="stat"><div class="stat-num">MoFALD</div><div class="stat-label">Govt. Aligned</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RATING SYSTEM -->
+<section id="rating">
+  <div class="section-inner animate-on-scroll">
+    <div class="section-tag">Dual Rating Model</div>
+    <h2 class="section-title">International Standards, <br>Nepal Context</h2>
+    <p class="section-sub">Our hybrid system draws from two proven global frameworks, adapted for Nepali cuisine, infrastructure, and local regulations.</p>
+
+    <div class="rating-grid">
+      <div class="rating-card">
+        <div class="rating-card-header">
+          <div class="rc-icon uk">🇬🇧</div>
+          <div>
+            <div class="rc-label">Pillar One</div>
+            <div class="rc-title">UK Food Hygiene Star Rating</div>
+          </div>
+        </div>
+        <p class="rc-desc">Based on the UK Food Standards Agency model. Inspectors evaluate hygiene practices, structural cleanliness, and confidence in management — awarding 0 to 5 stars. Displayed prominently on certified establishments.</p>
+        <div class="stars-row">
+          <div class="star-chip"><div class="dot dot-5"></div>5 ★ — Excellent</div>
+          <div class="star-chip"><div class="dot dot-4"></div>4 ★ — Good</div>
+          <div class="star-chip"><div class="dot dot-3"></div>3 ★ — Generally Safe</div>
+          <div class="star-chip"><div class="dot dot-2"></div>2 ★ — Improvement Needed</div>
+          <div class="star-chip"><div class="dot dot-1"></div>1 ★ — Major Issues</div>
+          <div class="star-chip"><div class="dot dot-0"></div>0 ★ — Urgent Action</div>
+        </div>
+      </div>
+
+      <div class="rating-card">
+        <div class="rating-card-header">
+          <div class="rc-icon us">🇺🇸</div>
+          <div>
+            <div class="rc-label">Pillar Two</div>
+            <div class="rc-title">USA-Style Classification Grade</div>
+          </div>
+        </div>
+        <p class="rc-desc">Inspired by the NYC/LA grading model. A single letter grade summarizes the composite inspection score into an instantly readable classification — familiar to international tourists and diaspora.</p>
+        <div class="class-row">
+          <span class="class-chip cls-a">A — Excellent (90–100)</span>
+          <span class="class-chip cls-b">B — Good (75–89)</span>
+          <span class="class-chip cls-c">C — Acceptable (60–74)</span>
+          <span class="class-chip cls-d">D — Conditional (Below 60)</span>
+          <span class="class-chip cls-x">X — Under Review</span>
+        </div>
+      </div>
+
+      <div class="rating-card">
+        <div class="rating-card-header">
+          <div class="rc-icon np-green">🏔️</div>
+          <div>
+            <div class="rc-label">Nepal Specific</div>
+            <div class="rc-title">Khana Guna Seal</div>
+          </div>
+        </div>
+        <p class="rc-desc">A Nepal-specific supplementary stamp that considers culturally relevant factors: availability of safe drinking water, local waste disposal practices, altitude-adjusted food storage guidelines, and trekking route suitability.</p>
+        <div class="class-row">
+          <span class="class-chip" style="background:#2D6A4F;color:#fff;">🏔️ Trekker Safe</span>
+          <span class="class-chip" style="background:#1a3a6b;color:#fff;">🌊 Water Verified</span>
+          <span class="class-chip" style="background:#7B3F00;color:#fff;">🍛 Halal/Veg Certified</span>
+        </div>
+      </div>
+
+      <div class="rating-card">
+        <div class="rating-card-header">
+          <div class="rc-icon np-amber">📋</div>
+          <div>
+            <div class="rc-label">Regulatory Body</div>
+            <div class="rc-title">Government Integration</div>
+          </div>
+        </div>
+        <p class="rc-desc">Ratings are co-issued with the Department of Food Technology & Quality Control (DFTQC), MoFALD, and provincial health directorates. Every certificate carries a QR code verifiable by consumers and government officials.</p>
+        <div class="class-row">
+          <span class="class-chip" style="background:#555;color:#fff;">DFTQC Endorsed</span>
+          <span class="class-chip" style="background:#555;color:#fff;">MoFALD Aligned</span>
+          <span class="class-chip" style="background:#555;color:#fff;">QR Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPECTION CRITERIA -->
+<section id="criteria">
+  <div class="section-inner animate-on-scroll">
+    <div class="section-tag">Inspection Framework</div>
+    <h2 class="section-title">142+ Criteria Across 5 Domains</h2>
+    <p class="section-sub">Trained food technicians assess each restaurant across these comprehensive domains during unannounced inspections.</p>
+
+    <div class="criteria-tabs">
+      <div class="ctab active" onclick="showTab('food-handling')">🥘 Food Handling</div>
+      <div class="ctab" onclick="showTab('premises')">🏠 Premises & Facilities</div>
+      <div class="ctab" onclick="showTab('water-waste')">💧 Water & Waste</div>
+      <div class="ctab" onclick="showTab('pest')">🐛 Pest Control</div>
+      <div class="ctab" onclick="showTab('management')">📋 Management Systems</div>
+    </div>
+
+    <div id="food-handling" class="criteria-content active">
+      <div class="criteria-grid">
+        <div class="crit-item"><div class="crit-num">01</div><div class="crit-name">Temperature Control</div><div class="crit-desc">Hot foods above 63°C, cold foods below 5°C. Monitoring logs required for all perishables.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:90%"></div></div><span>9/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">02</div><div class="crit-name">Cross-Contamination Prevention</div><div class="crit-desc">Separate chopping boards and utensils for raw/cooked, veg/non-veg. Proper storage segregation.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:95%"></div></div><span>9.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">03</div><div class="crit-name">Hand Hygiene</div><div class="crit-desc">Handwashing stations with soap in kitchen. Glove usage protocols. Staff nail and hair standards.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:85%"></div></div><span>8.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">04</div><div class="crit-name">Ingredient Sourcing</div><div class="crit-desc">Verified supplier records. No expired ingredients. Pesticide residue awareness for local produce.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:80%"></div></div><span>8/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">05</div><div class="crit-name">Thawing & Reheating</div><div class="crit-desc">Safe thawing methods only (refrigerator/cold water/microwave). Reheating to safe core temperatures.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:75%"></div></div><span>7.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">06</div><div class="crit-name">Allergen Awareness</div><div class="crit-desc">14 major allergens labelled on menu or communicated verbally. Staff training records verified.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:70%"></div></div><span>7/10</span></div></div>
+      </div>
+    </div>
+
+    <div id="premises" class="criteria-content">
+      <div class="criteria-grid">
+        <div class="crit-item"><div class="crit-num">07</div><div class="crit-name">Kitchen Cleanliness</div><div class="crit-desc">Surfaces, equipment, floors, and walls inspected for grease, grime, and food debris.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:90%"></div></div><span>9/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">08</div><div class="crit-name">Ventilation & Lighting</div><div class="crit-desc">Adequate ventilation to prevent condensation. Sufficient lighting in food prep areas.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:75%"></div></div><span>7.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">09</div><div class="crit-name">Toilet & Sanitation Facilities</div><div class="crit-desc">Separate staff and customer toilets. Handwash basins inside lavatories. Soap and tissue available.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:85%"></div></div><span>8.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">10</div><div class="crit-name">Equipment Condition</div><div class="crit-desc">Refrigerators, stoves, and equipment free from rust, damage, or contamination risk.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:70%"></div></div><span>7/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">11</div><div class="crit-name">Food Contact Surfaces</div><div class="crit-desc">Non-porous, washable, and properly sanitized surfaces wherever food is prepared or plated.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:80%"></div></div><span>8/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">12</div><div class="crit-name">Dining Area Hygiene</div><div class="crit-desc">Tables cleaned between customers. Menus sanitized. Air quality and odor checks.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:65%"></div></div><span>6.5/10</span></div></div>
+      </div>
+    </div>
+
+    <div id="water-waste" class="criteria-content">
+      <div class="criteria-grid">
+        <div class="crit-item"><div class="crit-num">13</div><div class="crit-name">Drinking Water Source</div><div class="crit-desc">Verified municipal, filtered, or certified borehole supply. Water testing records required every 6 months.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:95%"></div></div><span>9.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">14</div><div class="crit-name">Solid Waste Disposal</div><div class="crit-desc">Covered bins, daily collection schedule, segregation of food/non-food waste. Municipal tie-up preferred.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:80%"></div></div><span>8/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">15</div><div class="crit-name">Wastewater Management</div><div class="crit-desc">Grease traps for commercial kitchens. No discharge into open drains or natural water bodies.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:85%"></div></div><span>8.5/10</span></div></div>
+      </div>
+    </div>
+
+    <div id="pest" class="criteria-content">
+      <div class="criteria-grid">
+        <div class="crit-item"><div class="crit-num">16</div><div class="crit-name">Pest Evidence Checks</div><div class="crit-desc">Inspection for rodent droppings, cockroach presence, fly infestation, and ant trails.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:90%"></div></div><span>9/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">17</div><div class="crit-name">Proofing Measures</div><div class="crit-desc">Sealed entry points, door-gap brushes, mesh screens on windows and drains.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:75%"></div></div><span>7.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">18</div><div class="crit-name">Pest Control Records</div><div class="crit-desc">Evidence of licensed pest control contractor visits. Treatment logs for past 12 months.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:70%"></div></div><span>7/10</span></div></div>
+      </div>
+    </div>
+
+    <div id="management" class="criteria-content">
+      <div class="criteria-grid">
+        <div class="crit-item"><div class="crit-num">19</div><div class="crit-name">HACCP Documentation</div><div class="crit-desc">Hazard Analysis Critical Control Point plan documented and understood by kitchen manager.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:90%"></div></div><span>9/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">20</div><div class="crit-name">Staff Health Certificates</div><div class="crit-desc">All food handlers with valid health certificates from approved medical institutions.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:95%"></div></div><span>9.5/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">21</div><div class="crit-name">Training Records</div><div class="crit-desc">Documented food safety training for all staff. Minimum 8-hour annual refresher required.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:80%"></div></div><span>8/10</span></div></div>
+        <div class="crit-item"><div class="crit-num">22</div><div class="crit-name">Complaint Handling</div><div class="crit-desc">Documented process for handling food safety complaints. Log of past complaints and resolutions.</div><div class="crit-weight"><span>Weight</span><div class="weight-bar"><div class="weight-fill" style="width:65%"></div></div><span>6.5/10</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANT LISTINGS -->
+<section id="restaurants">
+  <div class="section-inner animate-on-scroll">
+    <div class="section-tag">Live Directory</div>
+    <h2 class="section-title">Certified Restaurants</h2>
+    <p class="section-sub">Browse rated establishments. Ratings updated after each inspection cycle (every 6 months).</p>
+
+    <div class="search-bar">
+      <input class="search-input" placeholder="🔍  Search restaurants, location…" id="searchInput" oninput="filterRest()">
+      <select class="filter-select" id="filterGrade" onchange="filterRest()">
+        <option value="">All Grades</option>
+        <option value="A">A — Excellent</option>
+        <option value="B">B — Good</option>
+        <option value="C">C — Acceptable</option>
+      </select>
+      <select class="filter-select" id="filterCity" onchange="filterRest()">
+        <option value="">All Cities</option>
+        <option value="Kathmandu">Kathmandu</option>
+        <option value="Pokhara">Pokhara</option>
+        <option value="Lalitpur">Lalitpur</option>
+        <option value="Bhaktapur">Bhaktapur</option>
+      </select>
+    </div>
+
+    <div class="restaurant-grid" id="restGrid"></div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="section-inner animate-on-scroll">
+    <div class="section-tag">Inspection Process</div>
+    <h2 class="section-title">From Application to Certification</h2>
+    <p class="section-sub">A rigorous, transparent 5-stage process conducted by certified food technicians in partnership with government agencies.</p>
+
+    <div class="workflow-steps">
+      <div class="wf-step">
+        <div class="wf-icon" style="background:linear-gradient(135deg,#B5121B,#8A0D14)"><span>📝</span></div>
+        <div class="wf-num">Step 01</div>
+        <div class="wf-title">Registration</div>
+        <div class="wf-desc">Restaurant owner applies online with trade license, ownership documents, and floor plan.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon" style="background:linear-gradient(135deg,#C9973A,#A07A28)"><span>📋</span></div>
+        <div class="wf-num">Step 02</div>
+        <div class="wf-title">Pre-Inspection</div>
+        <div class="wf-desc">Self-assessment checklist submitted. Inspector review scheduled within 10 working days.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon" style="background:linear-gradient(135deg,#2D6A4F,#1B4332)"><span>🔍</span></div>
+        <div class="wf-num">Step 03</div>
+        <div class="wf-title">Unannounced Visit</div>
+        <div class="wf-desc">Certified food technician conducts unannounced on-site inspection across all 5 domains.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon" style="background:linear-gradient(135deg,#1A3A6B,#0F2347)"><span>⚖️</span></div>
+        <div class="wf-num">Step 04</div>
+        <div class="wf-title">Scoring & Review</div>
+        <div class="wf-desc">Scores computed, co-reviewed with DFTQC officer. Appeal window of 14 days provided.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-icon" style="background:linear-gradient(135deg,#7B3F00,#4A2500)"><span>🏅</span></div>
+        <div class="wf-num">Step 05</div>
+        <div class="wf-title">Certification</div>
+        <div class="wf-desc">Digital + physical certificate issued. QR code activated. Publicly listed on this portal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-inner animate-on-scroll">
+    <div class="section-tag" style="color:var(--gold)">Analytics Dashboard</div>
+    <h2 class="section-title">Agency Command Centre</h2>
+    <p class="section-sub">Real-time oversight for government partners, food technicians, and programme administrators.</p>
+
+    <div class="dashboard-preview">
+      <div class="db-header">
+        <div class="db-title-row">
+          <div style="width:8px;height:8px;border-radius:50%;background:#40916c;box-shadow:0 0 6px #40916c"></div>
+          <div class="db-title">KhanaGuna Analytics</div>
+        </div>
+        <div class="db-date">Live Preview — May 2026</div>
+      </div>
+
+      <div class="db-metrics">
+        <div class="db-metric">
+          <div class="db-metric-val">1,247</div>
+          <div class="db-metric-label">Registered Restaurants</div>
+          <div class="db-metric-delta">↑ 12% this quarter</div>
+        </div>
+        <div class="db-metric">
+          <div class="db-metric-val">894</div>
+          <div class="db-metric-label">Certified & Active</div>
+          <div class="db-metric-delta">↑ 8% this quarter</div>
+        </div>
+        <div class="db-metric">
+          <div class="db-metric-val">143</div>
+          <div class="db-metric-label">Inspections This Month</div>
+          <div class="db-metric-delta">↑ 22% vs last month</div>
+        </div>
+        <div class="db-metric">
+          <div class="db-metric-val">3.8★</div>
+          <div class="db-metric-label">Avg Hygiene Score</div>
+          <div class="db-metric-delta">↑ 0.3 pts improvement</div>
+        </div>
+      </div>
+
+      <div class="db-charts">
+        <div class="db-chart-card">
+          <div class="db-chart-title">Inspections by Province (2026)</div>
+          <div class="bar-chart">
+            <div class="bar-group"><div class="bar" style="height:85px;background:linear-gradient(to top,#B5121B,#E8524A)"></div><div class="bar-label">Bagmati</div></div>
+            <div class="bar-group"><div class="bar" style="height:55px;background:linear-gradient(to top,#C9973A,#E8B85C)"></div><div class="bar-label">Gandaki</div></div>
+            <div class="bar-group"><div class="bar" style="height:35px;background:linear-gradient(to top,#2D6A4F,#40916C)"></div><div class="bar-label">Lumbini</div></div>
+            <div class="bar-group"><div class="bar" style="height:25px;background:linear-gradient(to top,#1A3A6B,#2D6A9F)"></div><div class="bar-label">Koshi</div></div>
+            <div class="bar-group"><div class="bar" style="height:18px;background:linear-gradient(to top,#7B3F00,#B85C00)"></div><div class="bar-label">Madhesh</div></div>
+            <div class="bar-group"><div class="bar" style="height:12px;background:linear-gradient(to top,#555,#888)"></div><div class="bar-label">Karnali</div></div>
+            <div class="bar-group"><div class="bar" style="height:8px;background:linear-gradient(to top,#444,#777)"></div><div class="bar-label">Sudur P.</div></div>
+          </div>
+        </div>
+        <div class="db-chart-card">
+          <div class="db-chart-title">Grade Distribution</div>
+          <div class="donut-wrap" style="margin-top:8px">
+            <div class="donut-row"><div class="donut-dot" style="background:#1a6b3c"></div><div class="donut-name">A — Excellent</div><div class="donut-pct">34%</div></div>
+            <div class="donut-row"><div class="donut-dot" style="background:#2d7abf"></div><div class="donut-name">B — Good</div><div class="donut-pct">41%</div></div>
+            <div class="donut-row"><div class="donut-dot" style="background:#e8a020"></div><div class="donut-name">C — Acceptable</div><div class="donut-pct">18%</div></div>
+            <div class="donut-row"><div class="donut-dot" style="background:#cc3300"></div><div class="donut-name">D — Conditional</div><div class="donut-pct">5%</div></div>
+            <div class="donut-row"><div class="donut-dot" style="background:#555"></div><div class="donut-name">Under Review</div><div class="donut-pct">2%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAKEHOLDERS -->
+<section id="stakeholders">
+  <div class="section-inner animate-on-scroll">
+    <div class="section-tag">Ecosystem</div>
+    <h2 class="section-title">Built for Every Stakeholder</h2>
+    <p class="section-sub">KhanaGuna connects restaurants, inspectors, regulators, and consumers in a single verifiable system.</p>
+
+    <div class="stake-grid">
+      <div class="stake-card">
+        <div class="stake-icon">🏪</div>
+        <div class="stake-title">Restaurant Owners</div>
+        <div class="stake-desc">Get certified, build trust with customers, and attract international tourists who rely on verified food safety standards before dining.</div>
+        <ul class="stake-perks">
+          <li>Digital certificate with QR code</li>
+          <li>Improvement roadmap after inspection</li>
+          <li>Listed on national public portal</li>
+          <li>Appeal mechanism for disputed scores</li>
+        </ul>
+      </div>
+      <div class="stake-card">
+        <div class="stake-icon">🔬</div>
+        <div class="stake-title">Food Technicians</div>
+        <div class="stake-desc">Certified inspectors with standardised tools, digital scoring tablets, and a transparent audit trail for every visit they conduct.</div>
+        <ul class="stake-perks">
+          <li>Mobile inspection app with offline support</li>
+          <li>Standardised 142-criteria checklist</li>
+          <li>GPS-verified visit logging</li>
+          <li>Photo evidence upload per criterion</li>
+        </ul>
+      </div>
+      <div class="stake-card">
+        <div class="stake-icon">🏛️</div>
+        <div class="stake-title">Government Agencies</div>
+        <div class="stake-desc">DFTQC, MoFALD, and provincial health directorates gain real-time oversight and a data-driven enforcement tool.</div>
+        <ul class="stake-perks">
+          <li>Live national compliance dashboard</li>
+          <li>Co-branding on issued certificates</li>
+          <li>Export data to policy reports</li>
+          <li>Escalation alerts for critical fails</li>
+        </ul>
+      </div>
+      <div class="stake-card">
+        <div class="stake-icon">🧑‍💼</div>
+        <div class="stake-title">Corporate Sponsors</div>
+        <div class="stake-desc">NGOs, development banks, and food industry partners can co-fund the programme and receive impact metrics and brand placement.</div>
+        <ul class="stake-perks">
+          <li>Sponsor logo on certificates</li>
+          <li>Quarterly impact reports</li>
+          <li>Co-branded public campaigns</li>
+          <li>CSR documentation for donors</li>
+        </ul>
+      </div>
+      <div class="stake-card">
+        <div class="stake-icon">✈️</div>
+        <div class="stake-title">Tourists & Travellers</div>
+        <div class="stake-desc">International visitors and trekkers can scan QR codes on restaurant windows to instantly verify current hygiene ratings before eating.</div>
+        <ul class="stake-perks">
+          <li>QR scan → instant rating view</li>
+          <li>Available in English, Nepali, Hindi</li>
+          <li>Trekker-safe water & hygiene tags</li>
+          <li>Integration with Google Maps</li>
+        </ul>
+      </div>
+      <div class="stake-card">
+        <div class="stake-icon">🌏</div>
+        <div class="stake-title">International Partners</div>
+        <div class="stake-desc">WHO, FAO, and bilateral development agencies supporting food security in Nepal can use the platform for programme monitoring.</div>
+        <ul class="stake-perks">
+          <li>Codex Alimentarius aligned</li>
+          <li>Data-sharing API for partners</li>
+          <li>SDG 2 & 3 impact tracking</li>
+          <li>Comparable to FSSAI (India) model</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">खाना गुण — KhanaGuna</div>
+  <div class="footer-tagline">Nepal's Food Safety & Restaurant Rating Authority</div>
+  <div class="footer-links">
+    <a href="#">About the Project</a>
+    <a href="#">Partner With Us</a>
+    <a href="#">DFTQC</a>
+    <a href="#">Contact</a>
+  </div>
+  <br>
+  <div class="footer-note">This is a concept demonstration portal for investor and agency presentation purposes. Data shown is illustrative. &copy; 2026 KhanaGuna Initiative.</div>
+</footer>
+
+<!-- RESTAURANT DETAIL MODAL -->
+<div class="modal-overlay" id="restModal">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <div>
+        <div class="modal-rest-name" id="modalName"></div>
+        <div class="modal-location" id="modalLoc"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ENLIST MODAL -->
+<div class="modal-overlay" id="enlistModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-rest-name">Enlist Your Restaurant</div>
+        <div class="modal-location">Step 1 of 5 — Business Details</div>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('enlistModal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;gap:14px">
+        <div>
+          <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px">RESTAURANT NAME</label>
+          <input class="search-input" style="width:100%" placeholder="e.g. Bhojanshala Daal Bhat House">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px">CITY / DISTRICT</label>
+            <input class="search-input" style="width:100%" placeholder="Kathmandu">
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px">WARD NUMBER</label>
+            <input class="search-input" style="width:100%" placeholder="Ward 10">
+          </div>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px">OWNER CONTACT NUMBER</label>
+          <input class="search-input" style="width:100%" placeholder="+977-98XXXXXXXX">
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px">TRADE LICENSE NUMBER</label>
+          <input class="search-input" style="width:100%" placeholder="TL-XXXX-XX">
+        </div>
+        <div style="background:rgba(201,151,58,0.08);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:12px;color:var(--muted);line-height:1.65">
+          ℹ️ After submission, a KhanaGuna representative will contact you within <strong>3 working days</strong> to schedule a preliminary assessment and share the inspection fee schedule. All information is kept confidential and shared only with authorised DFTQC officials.
+        </div>
+        <button class="btn-primary" onclick="alert('Registration submitted! Demo only — a representative would contact you within 3 working days.')">Submit Registration →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== DATA ==========
+const restaurants = [
+  { name: "Krishnarpan", location: "Dwarika's Hotel, Battisputali, Kathmandu", city: "Kathmandu", emoji: "🏛️", stars: 5, grade: "A", score: 96, inspected: "March 2026", hygieneScore: 98, structureScore: 95, managementScore: 94, waterScore: 97, pestScore: 96, type: "Fine Dining", tags: ["Water Verified","Trekker Safe"] },
+  { name: "OR2K", location: "Thamel, Kathmandu", city: "Kathmandu", emoji: "🌿", stars: 4, grade: "A", score: 91, inspected: "Feb 2026", hygieneScore: 92, structureScore: 90, managementScore: 88, waterScore: 94, pestScore: 91, type: "Rooftop Café", tags: ["Veg Certified","Water Verified"] },
+  { name: "Momos & More", location: "New Road, Kathmandu", city: "Kathmandu", emoji: "🥟", stars: 4, grade: "B", score: 82, inspected: "April 2026", hygieneScore: 84, structureScore: 79, managementScore: 80, waterScore: 86, pestScore: 81, type: "Street Food", tags: [] },
+  { name: "Fishtail Lodge", location: "Phewa Lake, Pokhara", city: "Pokhara", emoji: "🐟", stars: 5, grade: "A", score: 94, inspected: "Jan 2026", hygieneScore: 96, structureScore: 93, managementScore: 92, waterScore: 95, pestScore: 94, type: "Resort Dining", tags: ["Trekker Safe","Water Verified"] },
+  { name: "Busy Bee Café", location: "Lakeside, Pokhara", city: "Pokhara", emoji: "☕", stars: 3, grade: "B", score: 78, inspected: "March 2026", hygieneScore: 80, structureScore: 75, managementScore: 77, waterScore: 82, pestScore: 76, type: "Café", tags: [] },
+  { name: "Café de Patan", location: "Patan Durbar Square, Lalitpur", city: "Lalitpur", emoji: "🏺", stars: 4, grade: "A", score: 88, inspected: "Feb 2026", hygieneScore: 90, structureScore: 86, managementScore: 87, waterScore: 89, pestScore: 88, type: "Heritage Café", tags: ["Water Verified"] },
+  { name: "Nyatapola Bhojanshala", location: "Taumadhi Square, Bhaktapur", city: "Bhaktapur", emoji: "🛕", stars: 3, grade: "C", score: 71, inspected: "April 2026", hygieneScore: 70, structureScore: 68, managementScore: 73, waterScore: 74, pestScore: 70, type: "Traditional", tags: [] },
+  { name: "Thakali Kitchen", location: "Baneshwor, Kathmandu", city: "Kathmandu", emoji: "🍲", stars: 4, grade: "B", score: 85, inspected: "March 2026", hygieneScore: 87, structureScore: 83, managementScore: 84, waterScore: 87, pestScore: 84, type: "Thakali Cuisine", tags: ["Halal/Veg Certified"] },
+];
+
+function gradeColor(g) {
+  return { A: '#1a6b3c', B: '#2d7abf', C: '#e8a020', D: '#cc3300' }[g] || '#555';
+}
+
+function starsHTML(n) {
+  return Array.from({length:5},(_,i)=>`<span class="star${i<n?' filled':''}">${i<n?'★':'☆'}</span>`).join('');
+}
+
+function renderRestaurants(data) {
+  const grid = document.getElementById('restGrid');
+  grid.innerHTML = data.map((r,i) => `
+    <div class="rest-card" onclick="openModal(${i})">
+      <div class="rest-img">
+        <span>${r.emoji}</span>
+        <span class="rest-badge-img" style="background:${gradeColor(r.grade)};color:#fff">${r.grade} Grade</span>
+      </div>
+      <div class="rest-body">
+        <div class="rest-top">
+          <div class="rest-name">${r.name}</div>
+          <span class="rest-class" style="background:${gradeColor(r.grade)};color:#fff">${r.grade}</span>
+        </div>
+        <div class="rest-location">📍 ${r.location}</div>
+        <div class="rest-stars">${starsHTML(r.stars)}</div>
+        <div class="rest-score-row">
+          <span class="score-pill">${r.type}</span>
+          ${r.tags.map(t=>`<span class="score-pill">${t}</span>`).join('')}
+        </div>
+        <div class="rest-footer">
+          <div class="rest-inspected">Last inspected: ${r.inspected}</div>
+          <button class="btn-view">View Report →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderRestaurants(restaurants);
+
+function filterRest() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const g = document.getElementById('filterGrade').value;
+  const c = document.getElementById('filterCity').value;
+  const filtered = restaurants.filter(r => {
+    const matchQ = !q || r.name.toLowerCase().includes(q) || r.location.toLowerCase().includes(q);
+    const matchG = !g || r.grade === g;
+    const matchC = !c || r.city === c;
+    return matchQ && matchG && matchC;
+  });
+  renderRestaurants(filtered);
+}
+
+// MODAL
+function openModal(i) {
+  const r = restaurants[i];
+  document.getElementById('modalName').textContent = r.name;
+  document.getElementById('modalLoc').textContent = '📍 ' + r.location;
+  document.getElementById('modalBody').innerHTML = `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+      <span style="font-size:20px">${starsHTML(r.stars)}</span>
+      <span style="padding:4px 14px;border-radius:6px;background:${gradeColor(r.grade)};color:#fff;font-size:13px;font-weight:800">Grade ${r.grade}</span>
+      <span style="font-size:13px;color:var(--muted)">Composite Score: <strong style="color:var(--ink)">${r.score}/100</strong></span>
+    </div>
+    <div class="modal-score-grid">
+      <div class="modal-score-item"><div class="modal-score-val">${r.hygieneScore}</div><div class="modal-score-label">Food Hygiene</div></div>
+      <div class="modal-score-item"><div class="modal-score-val">${r.structureScore}</div><div class="modal-score-label">Premises</div></div>
+      <div class="modal-score-item"><div class="modal-score-val">${r.managementScore}</div><div class="modal-score-label">Management</div></div>
+      <div class="modal-score-item"><div class="modal-score-val">${r.waterScore}</div><div class="modal-score-label">Water & Waste</div></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">Domain Breakdown</div>
+    <div class="criteria-bars">
+      ${[['Food Handling & Hygiene', r.hygieneScore],['Premises & Facilities', r.structureScore],['Management Systems', r.managementScore],['Water & Waste', r.waterScore],['Pest Control', r.pestScore]].map(([name,val])=>`
+        <div class="cbar-row">
+          <div class="cbar-label">${name}</div>
+          <div class="cbar-track"><div class="cbar-fill" style="width:${val}%;background:${val>=85?'#2D6A4F':val>=70?'#C9973A':'#B5121B'}"></div></div>
+          <div class="cbar-val">${val}</div>
+        </div>
+      `).join('')}
+    </div>
+    ${r.tags.length?`<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">${r.tags.map(t=>`<span class="score-pill">✓ ${t}</span>`).join('')}</div>`:''}
+    <div style="margin-top:20px;padding:14px;background:rgba(201,151,58,0.07);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="font-size:12px;color:var(--muted)">Last Inspected: <strong style="color:var(--ink)">${r.inspected}</strong></div>
+      <div style="font-size:12px;color:var(--muted)">Certificate valid until: <strong style="color:var(--ink)">Sept 2026</strong></div>
+      <button onclick="alert('QR code would open for: ${r.name}')" style="background:var(--crimson);color:#fff;border:none;padding:7px 16px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer">📱 Scan QR Certificate</button>
+    </div>
+  `;
+  document.getElementById('restModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('restModal').classList.remove('open');
+}
+
+// Close modal on overlay click
+document.getElementById('restModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.getElementById('enlistModal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+
+// TABS
+function showTab(id) {
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.criteria-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// SCROLL ANIMATION
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// Smooth scroll
+function scrollTo(hash) {
+  document.querySelector(hash).scrollIntoView({ behavior: 'smooth' });
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
